@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediAI - AI Medical Chatbot</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🩺 <span>MediAI</span>
+    </div>
+
+    <div class="nav-links">
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('chatbot')">AI Chat</button>
+        <button onclick="showPage('symptoms')">Symptoms</button>
+        <button onclick="showPage('history')">History</button>
+        <button onclick="showPage('login')">Login</button>
+    </div>
+
+</nav>
+
+
+<!-- ================================================= -->
+<!-- 1. HOME PAGE -->
+<!-- ================================================= -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="hero-text">
+
+            <p class="small-title">AI POWERED HEALTHCARE</p>
+
+            <h1>
+                Your Smart
+                <span>Healthcare</span>
+                Assistant
+            </h1>
+
+            <p>
+                Get basic primary healthcare guidance,
+                understand your symptoms and know when
+                professional medical care may be needed.
+            </p>
+
+            <button class="primary-btn"
+                    onclick="showPage('login')">
+                Start Health Check →
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="showPage('chatbot')">
+                Chat with AI
+            </button>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="doctor-icon">🩺</div>
+
+            <h2>MediAI Assistant</h2>
+
+            <p>
+                Your AI-powered primary healthcare
+                support system.
+            </p>
+
+            <div class="health-status">
+                ✓ Available 24/7
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section-title">
+        <h2>What MediAI Can Do</h2>
+        <p>Simple healthcare assistance at your fingertips.</p>
+    </div>
+
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div>🤖</div>
+            <h3>AI Chatbot</h3>
+            <p>Talk about your basic health concerns.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>🔍</div>
+            <h3>Symptom Checker</h3>
+            <p>Enter symptoms and receive basic guidance.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>🚨</div>
+            <h3>Warning Signs</h3>
+            <p>Identify symptoms that may need urgent care.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>📋</div>
+            <h3>Health History</h3>
+            <p>Keep track of previous assessments.</p>
+        </div>
+
+    </div>
+
+
+    <div class="how-section">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div>
+                <span>01</span>
+                <h3>Enter Symptoms</h3>
+                <p>Tell us what you are experiencing.</p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>AI Analysis</h3>
+                <p>Review the information you provide.</p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Get Guidance</h3>
+                <p>Receive basic care suggestions.</p>
+            </div>
+
+            <div>
+                <span>04</span>
+                <h3>Take Action</h3>
+                <p>Consult a professional when necessary.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="disclaimer">
+        <strong>Medical Disclaimer:</strong>
+        MediAI provides general health information and is
+        not a substitute for professional medical diagnosis
+        or treatment.
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 2. LOGIN / REGISTER -->
+<!-- ================================================= -->
+
+<section id="login" class="page">
+
+    <div class="auth-container">
+
+        <div class="auth-box">
+
+            <h1>Welcome to MediAI</h1>
+
+            <p>Login to continue your health journey.</p>
+
+            <label>Email</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email">
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter your password">
+
+            <div class="remember">
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button class="primary-btn full"
+                    onclick="loginUser()">
+                Login
+            </button>
+
+            <p class="switch-text">
+                Don't have an account?
+                <button onclick="showPage('register')">
+                    Register
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- REGISTER PAGE -->
+<!-- ================================================= -->
+
+<section id="register" class="page">
+
+    <div class="auth-container">
+
+        <div class="auth-box">
+
+            <h1>Create Account</h1>
+
+            <p>Create your MediAI healthcare account.</p>
+
+            <label>Full Name</label>
+            <input type="text" id="regName"
+                   placeholder="Enter full name">
+
+            <label>Email</label>
+            <input type="email" id="regEmail"
+                   placeholder="Enter email">
+
+            <label>Phone Number</label>
+            <input type="tel"
+                   placeholder="Enter phone number">
+
+            <label>Password</label>
+            <input type="password"
+                   placeholder="Create password">
+
+            <label>Confirm Password</label>
+            <input type="password"
+                   placeholder="Confirm password">
+
+            <button class="primary-btn full"
+                    onclick="registerUser()">
+                Create Account
+            </button>
+
+            <p class="switch-text">
+                Already have an account?
+                <button onclick="showPage('login')">
+                    Login
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 3. HEALTH PROFILE -->
+<!-- ================================================= -->
+
+<section id="profile" class="page">
+
+    <div class="page-header">
+
+        <p>STEP 1</p>
+
+        <h1>Your Health Profile</h1>
+
+        <p>
+            Add basic information to personalize your
+            healthcare experience.
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <h2>Personal Information</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Full Name</label>
+                <input type="text"
+                       placeholder="Your name">
+            </div>
+
+            <div>
+                <label>Age</label>
+                <input type="number"
+                       placeholder="Age">
+            </div>
+
+            <div>
+                <label>Gender</label>
+
+                <select>
+                    <option>Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+            </div>
+
+            <div>
+                <label>Blood Group</label>
+
+                <select>
+                    <option>Select Blood Group</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <h2>Health Information</h2>
+
+        <label>Allergies</label>
+
+        <input type="text"
+               placeholder="Example: Dust, Food allergy">
+
+
+        <label>Existing Medical Conditions</label>
+
+        <textarea
+            placeholder="Enter existing conditions if any"></textarea>
+
+
+        <label>Current Medications</label>
+
+        <textarea
+            placeholder="Enter medications if any"></textarea>
+
+
+        <button class="primary-btn"
+                onclick="saveProfile()">
+
+            Save & Continue →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 4. AI CHATBOT -->
+<!-- ================================================= -->
+
+<section id="chatbot" class="page">
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+
+            <div>
+                <h2>🤖 MediAI Assistant</h2>
+                <p>Online • Primary Healthcare Support</p>
+            </div>
+
+            <span>●</span>
+
+        </div>
+
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="ai-message">
+
+                👋 Hello! I'm MediAI.
+
+                <br><br>
+
+                Tell me about your symptoms and
+                I'll help you understand them.
+
+            </div>
+
+        </div>
+
+
+        <div class="quick-buttons">
+
+            <button onclick="quickSymptom('Fever')">
+                🤒 Fever
+            </button>
+
+            <button onclick="quickSymptom('Headache')">
+                🤕 Headache
+            </button>
+
+            <button onclick="quickSymptom('Cough')">
+                😷 Cough
+            </button>
+
+            <button onclick="quickSymptom('Cold')">
+                🤧 Cold
+            </button>
+
+            <button onclick="quickSymptom('Stomach Pain')">
+                🫃 Stomach Pain
+            </button>
+
+        </div>
+
+
+        <div class="chat-input">
+
+            <input type="text"
+                   id="chatInput"
+                   placeholder="Describe your symptoms...">
+
+            <button onclick="sendMessage()">➤</button>
+
+        </div>
+
+
+        <button class="secondary-btn"
+                onclick="showPage('symptoms')">
+
+            Open Symptom Checker
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 5. ENTER SYMPTOMS -->
+<!-- ================================================= -->
+
+<section id="symptoms" class="page">
+
+    <div class="page-header">
+
+        <p>STEP 2</p>
+
+        <h1>Tell Us Your Symptoms</h1>
+
+        <p>
+            Select the symptoms you are experiencing.
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <h2>Common Symptoms</h2>
+
+        <div class="symptom-grid">
+
+            <label class="symptom">
+                <input type="checkbox" value="Fever">
+                🤒 Fever
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" value="Headache">
+                🤕 Headache
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" value="Cough">
+                😷 Cough
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" value="Cold">
+                🤧 Cold
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" value="Sore Throat">
+                😣 Sore Throat
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" value="Stomach Pain">
+                🫃 Stomach Pain
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" value="Body Pain">
+                💢 Body Pain
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" value="Fatigue">
+                😴 Fatigue
+            </label>
+
+        </div>
+
+
+        <label>How long have you had these symptoms?</label>
+
+        <select id="duration">
+
+            <option>Today</option>
+            <option>2-3 days</option>
+            <option>4-7 days</option>
+            <option>More than a week</option>
+
+        </select>
+
+
+        <label>Severity</label>
+
+        <select id="severity">
+
+            <option>Mild</option>
+            <option>Moderate</option>
+            <option>Severe</option>
+
+        </select>
+
+
+        <label>Additional Information</label>
+
+        <textarea id="additional"
+                  placeholder="Describe anything else you are experiencing...">
+        </textarea>
+
+
+        <button class="primary-btn"
+                onclick="analyzeSymptoms()">
+
+            Analyze Symptoms →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 6. SYMPTOM ANALYSIS -->
+<!-- ================================================= -->
+
+<section id="analysis" class="page">
+
+    <div class="page-header">
+
+        <p>STEP 3</p>
+
+        <h1>Symptom Analysis</h1>
+
+        <p>Review the information you provided.</p>
+
+    </div>
+
+
+    <div class="analysis-card">
+
+        <h2>🔍 Your Symptom Summary</h2>
+
+        <div id="analysisContent">
+
+            <p>No symptoms selected yet.</p>
+
+        </div>
+
+
+        <div class="analysis-status">
+
+            🤖 AI is analyzing your information...
+
+        </div>
+
+
+        <button class="primary-btn"
+                onclick="showPage('response')">
+
+            View AI Response →
+
+        </button>
+
+        <button class="secondary-btn"
+                onclick="showPage('symptoms')">
+
+            Edit Symptoms
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 7. AI RESPONSE -->
+<!-- ================================================= -->
+
+<section id="response" class="page">
+
+    <div class="page-header">
+
+        <p>STEP 4</p>
+
+        <h1>AI Health Response</h1>
+
+        <p>Here is a general health guidance summary.</p>
+
+    </div>
+
+
+    <div class="result-card">
+
+        <div class="result-icon">
+            🤖
+        </div>
+
+        <h2>Possible Health Information</h2>
+
+        <p id="possibleCondition">
+
+            Based on the symptoms entered,
+            this may be associated with a common
+            illness. This is not a confirmed diagnosis.
+
+        </p>
+
+
+        <div class="severity-box">
+
+            <strong>Severity:</strong>
+
+            <span id="resultSeverity">
+                Not Available
+            </span>
+
+        </div>
+
+
+        <h3>Recommended Next Step</h3>
+
+        <p>
+            Monitor your symptoms and consider
+            speaking with a qualified healthcare
+            professional if symptoms persist or worsen.
+        </p>
+
+
+        <button class="primary-btn"
+                onclick="showPage('care')">
+
+            View Basic Care & Warning Signs →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 8. BASIC CARE + WARNING -->
+<!-- ================================================= -->
+
+<section id="care" class="page">
+
+    <div class="page-header">
+
+        <h1>Basic Care & Warning Signs</h1>
+
+        <p>General guidance based on your symptoms.</p>
+
+    </div>
+
+
+    <div class="care-grid">
+
+        <div class="care-card">
+
+            <h2>🩹 Basic Care</h2>
+
+            <ul>
+
+                <li>💧 Stay hydrated.</li>
+
+                <li>🛌 Get adequate rest.</li>
+
+                <li>🌡 Monitor your temperature if needed.</li>
+
+                <li>🍲 Eat nutritious food.</li>
+
+                <li>📱 Monitor whether symptoms improve or worsen.</li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="warning-card">
+
+            <h2>🚨 Warning Signs</h2>
+
+            <ul>
+
+                <li>Difficulty breathing</li>
+
+                <li>Severe chest pain</li>
+
+                <li>Loss of consciousness</li>
+
+                <li>Severe dehydration</li>
+
+                <li>Severe or rapidly worsening symptoms</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="emergency-box">
+
+        <h2>🚨 Need Urgent Help?</h2>
+
+        <p>
+            If you experience severe or life-threatening
+            symptoms, contact your local emergency medical
+            service or visit the nearest emergency department.
+        </p>
+
+    </div>
+
+
+    <button class="primary-btn"
+            onclick="showPage('doctor')">
+
+        Consult a Doctor →
+
+    </button>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 9. DOCTOR CONSULTATION -->
+<!-- ================================================= -->
+
+<section id="doctor" class="page">
+
+    <div class="page-header">
+
+        <h1>Doctor Consultation</h1>
+
+        <p>Connect with a healthcare professional.</p>
+
+    </div>
+
+
+    <div class="doctor-search">
+
+        <input type="text"
+               placeholder="Search doctor or specialty...">
+
+        <button>Search</button>
+
+    </div>
+
+
+    <div class="doctor-grid">
+
+        <div class="doctor-card">
+
+            <div class="doctor-avatar">
+                👩‍⚕️
+            </div>
+
+            <h2>Dr. Ananya Kumar</h2>
+
+            <p>General Physician</p>
+
+            <p>⭐ 4.8 • 8 Years Experience</p>
+
+            <button class="primary-btn"
+                    onclick="bookDoctor('Dr. Ananya Kumar')">
+
+                Book Consultation
+
+            </button>
+
+        </div>
+
+
+        <div class="doctor-card">
+
+            <div class="doctor-avatar">
+                👨‍⚕️
+            </div>
+
+            <h2>Dr. Rahul Sharma</h2>
+
+            <p>General Physician</p>
+
+            <p>⭐ 4.7 • 6 Years Experience</p>
+
+            <button class="primary-btn"
+                    onclick="bookDoctor('Dr. Rahul Sharma')">
+
+                Book Consultation
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="bookingMessage"></div>
+
+
+    <button class="secondary-btn"
+            onclick="showPage('history')">
+
+        View Health History →
+
+    </button>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- 10. HEALTH HISTORY -->
+<!-- ================================================= -->
+
+<section id="history" class="page">
+
+    <div class="page-header">
+
+        <h1>Health History</h1>
+
+        <p>View your previous symptom assessments.</p>
+
+    </div>
+
+
+    <div class="history-card">
+
+        <div class="history-header">
+
+            <h2>Previous Assessments</h2>
+
+            <button onclick="clearHistory()">
+                Clear History
+            </button>
+
+        </div>
+
+
+        <div id="historyList">
+
+            <p class="empty-history">
+                No health assessments yet.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <button class="primary-btn"
+            onclick="showPage('chatbot')">
+
+        Start New Health Check →
+
+    </button>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>🩺 MediAI</h2>
+
+    <p>
+        AI-powered primary healthcare support.
+    </p>
+
+    <p>
+        ⚠️ This project provides general health
+        information and is not a substitute for
+        professional medical advice.
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
